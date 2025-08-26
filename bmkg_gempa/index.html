@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Gempa BMKG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>Peta Sebaran Gempa Yang Dirasakan Sumber Dari data.bmkg</h1>
+  </header>
+
+  <!-- Toggle button untuk sidebar filter -->
+  <button id="toggleFilter">☰ Filter</button>
+
+  <!-- Sidebar Filter -->
+  <div id="filters" class="sidebar">
+    <h3>Filter Gempa</h3>
+    <label>
+      Waktu:
+      <select id="timeFilter">
+        <option value="all">Semua</option>
+        <option value="1">Hari ini</option>
+        <option value="3">3 Hari</option>
+        <option value="7">7 Hari</option>
+      </select>
+    </label>
+    <label>
+      Kedalaman:
+      <select id="depthFilter">
+        <option value="all">Semua</option>
+        <option value="shallow">Dangkal (0–70 km)</option>
+        <option value="medium">Menengah (70–300 km)</option>
+        <option value="deep">Dalam (>300 km)</option>
+      </select>
+    </label>
+    <label>
+      Magnitudo Minimal:
+      <input type="number" id="magFilter" value="0" step="0.1"/>
+    </label>
+    <button id="applyFilter">Terapkan</button>
+  </div>
+
+  <div id="map"></div>
+
+  <footer>
+    <p>&copy; data.bmkg.go.id</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+  <script>
+    // Toggle sidebar
+    const toggleBtn = document.getElementById('toggleFilter');
+    const sidebar = document.getElementById('filters');
+    const mapDiv = document.getElementById('map');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('show');
+      mapDiv.classList.toggle('shift');
+    });
+  </script>
+</body>
+</html>
